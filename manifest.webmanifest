@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "LED \u5f27\u5f62\u901f\u7b97\u5668",
+  "short_name": "LED \u901f\u7b97",
+  "description": "\u73fe\u5834\u7528 LED \u5f27\u5f62\u7bb1\u9ad4\u901f\u7b97\u5de5\u5177",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "portrait",
+  "background_color": "#eef2f3",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

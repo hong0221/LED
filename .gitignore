@@ -1,0 +1,5 @@
+dist/
+node_modules/
+cloudflared*.log
+build-offline.js
+led-arc-calculator-offline.html

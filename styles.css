@@ -1,0 +1,426 @@
+:root {
+  --bg: #eef2f3;
+  --panel: #ffffff;
+  --ink: #162126;
+  --muted: #66777f;
+  --line: #d8e1e4;
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.11);
+  --warn: #be123c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--bg);
+  font-family:
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.app {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 12px 12px max(18px, env(safe-area-inset-bottom));
+}
+
+.calculator {
+  display: grid;
+  gap: 12px;
+}
+
+.hero,
+.inputs,
+.results,
+.diagram-settings,
+.diagram-actions,
+canvas {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.hero {
+  padding: 18px;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin-top: 7px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.inputs {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field span {
+  color: #33434a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  outline: none;
+}
+
+select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: #fbfcfc;
+  font: inherit;
+  font-weight: 800;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.with-unit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfc;
+  overflow: hidden;
+}
+
+.with-unit input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.with-unit b {
+  min-width: 58px;
+  padding-right: 12px;
+  color: var(--muted);
+  text-align: right;
+  font-size: 15px;
+}
+
+.angle-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.angle-picker legend {
+  grid-column: 1 / -1;
+  color: #33434a;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0 0 7px;
+}
+
+.angle-picker p {
+  grid-column: 1 / -1;
+  margin: -4px 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.angle-button {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.angle-button small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.angle-button.active {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+}
+
+.results {
+  padding: 14px;
+}
+
+.diagram-actions {
+  padding: 10px;
+}
+
+.diagram-settings {
+  padding: 10px;
+}
+
+.settings-toggle,
+.diagram-actions button {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--accent);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.settings-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.settings-panel[hidden] {
+  display: none;
+}
+
+.switch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.switch-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfc;
+  font-weight: 800;
+}
+
+.switch-grid input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.range-field {
+  display: grid;
+  gap: 6px;
+  color: #33434a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.range-field input {
+  padding: 0;
+}
+
+.drag-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.reset-drawing {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: #fbfcfc;
+  font: inherit;
+  font-weight: 900;
+}
+
+.warning {
+  border: 1px solid rgba(190, 18, 60, 0.25);
+  background: rgba(190, 18, 60, 0.08);
+  color: var(--warn);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.result-grid article {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfc;
+}
+
+.result-grid span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.result-grid strong {
+  text-align: right;
+  font-size: 21px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  aspect-ratio: 1400 / 900;
+  background: #202827;
+  touch-action: none;
+}
+
+@media (max-width: 430px) {
+  .app {
+    padding: 8px 8px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .calculator {
+    gap: 8px;
+  }
+
+  .hero,
+  .inputs,
+  .results,
+  .diagram-settings,
+  .diagram-actions {
+    border-radius: 7px;
+  }
+
+  .hero {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .angle-button {
+    min-height: 64px;
+    font-size: 24px;
+  }
+
+  .angle-button small {
+    font-size: 13px;
+  }
+
+  .result-grid article {
+    grid-template-columns: 118px 1fr;
+    min-height: 46px;
+    padding: 8px 9px;
+  }
+
+  .result-grid span {
+    font-size: 12px;
+  }
+
+  .result-grid strong {
+    font-size: 19px;
+  }
+
+  canvas {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 360px) {
+  .angle-picker {
+    gap: 8px;
+  }
+
+  .result-grid article {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .result-grid strong {
+    text-align: left;
+  }
+}
+
+@media (min-width: 760px) {
+  .app {
+    padding: 20px 0;
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LED &#24359;&#24418;&#36895;&#31639;&#22120;</title>
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LED &#36895;&#31639;" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="calculator" aria-label="LED &#24359;&#24418;&#36895;&#31639;&#22120;">
+        <header class="hero">
+          <h1>LED &#24359;&#24418;&#36895;&#31639;&#22120;</h1>
+          <p>&#21934;&#29255;&#23532;&#24230;&#28858; LED &#38754;&#30452;&#32218;&#24358;&#38263;&#65292;&#20381;&#22810;&#27573;&#24358;&#25340;&#25104;&#22291;&#24359;&#35336;&#31639;&#20839;&#22806;&#24465;&#33287;&#24359;&#38263;</p>
+        </header>
+
+        <form id="calculator" class="inputs">
+          <label class="field" for="cabinetCount">
+            <span>&#31665;&#39636;&#25976;&#37327;</span>
+            <input id="cabinetCount" type="number" min="1" step="1" value="12" inputmode="numeric" />
+          </label>
+
+          <label class="field" for="cabinetWidth">
+            <span>&#21934;&#29255;&#31665;&#39636;&#23532;&#24230;</span>
+            <div class="with-unit">
+              <input id="cabinetWidth" type="number" min="0.1" step="0.1" value="50" inputmode="decimal" />
+              <b>cm</b>
+            </div>
+          </label>
+
+          <fieldset class="angle-picker">
+            <legend>&#27599;&#29255;&#23526;&#38555;&#36681;&#35282;</legend>
+            <p>180&deg; &#28858;&#24179;&#38754;&#12290;&#23567;&#26044;180&deg;&#28858;&#20839;&#24398;&#12290;&#22823;&#26044;180&deg;&#28858;&#22806;&#24398;&#12290;</p>
+            <button class="angle-button active" type="button" data-angle="10" data-cabinet-angle="190">190&deg;<small>&#22806;&#24398;10&deg;</small></button>
+            <button class="angle-button" type="button" data-angle="5" data-cabinet-angle="185">185&deg;<small>&#22806;&#24398;5&deg;</small></button>
+            <button class="angle-button" type="button" data-angle="-5" data-cabinet-angle="175">175&deg;<small>&#20839;&#24398;5&deg;</small></button>
+            <button class="angle-button" type="button" data-angle="-10" data-cabinet-angle="170">170&deg;<small>&#20839;&#24398;10&deg;</small></button>
+          </fieldset>
+
+          <label class="field" for="cabinetDepth">
+            <span>&#31665;&#39636;&#21402;&#24230;</span>
+            <div class="with-unit">
+              <input id="cabinetDepth" type="number" min="0" step="0.1" value="8" inputmode="decimal" />
+              <b>cm</b>
+            </div>
+          </label>
+
+          <label class="field" for="effectiveDepth">
+            <span>&#26377;&#25928;&#21402;&#24230;&#35036;&#20767;</span>
+            <div class="with-unit">
+              <input id="effectiveDepth" type="number" min="0" step="0.1" value="8" inputmode="decimal" />
+              <b>cm</b>
+            </div>
+          </label>
+        </form>
+
+        <section class="results" aria-label="&#35336;&#31639;&#32080;&#26524;">
+          <div id="warning" class="warning" hidden></div>
+
+          <div class="result-grid">
+            <article>
+              <span>LED&#32317;&#38263;</span>
+              <strong id="ledTotal">0 cm</strong>
+            </article>
+            <article>
+              <span>&#27491;&#38754;&#25237;&#24433;&#23532;</span>
+              <strong id="projectionWidth">0 cm</strong>
+            </article>
+            <article>
+              <span>&#24339;&#39640; / &#20984;&#20986;&#28145;&#24230;</span>
+              <strong id="bowHeight">0 cm</strong>
+            </article>
+            <article>
+              <span>&#20013;&#24515;&#21322;&#24465; R</span>
+              <strong id="centerRadius">0 cm</strong>
+            </article>
+            <article>
+              <span>&#22806;&#21322;&#24465;</span>
+              <strong id="outerRadius">0 cm</strong>
+            </article>
+            <article>
+              <span>&#20839;&#21322;&#24465;</span>
+              <strong id="innerRadius">0 cm</strong>
+            </article>
+            <article>
+              <span>&#22806;&#24465;</span>
+              <strong id="outerDiameter">0 cm</strong>
+            </article>
+            <article>
+              <span>&#20839;&#24465;</span>
+              <strong id="innerDiameter">0 cm</strong>
+            </article>
+            <article>
+              <span>&#22806;&#24359;&#38263;</span>
+              <strong id="outerArc">0 cm</strong>
+            </article>
+            <article>
+              <span>&#20839;&#24359;&#38263;</span>
+              <strong id="innerArc">0 cm</strong>
+            </article>
+            <article>
+              <span>&#32317;&#36681;&#35282;</span>
+              <strong id="totalAngle">0&deg;</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="diagram-settings" aria-label="&#22294;&#38754;&#35373;&#23450;">
+          <button id="settingsToggle" class="settings-toggle" type="button">&#22294;&#38754;&#35373;&#23450;</button>
+          <div id="settingsPanel" class="settings-panel" hidden>
+            <label class="field" for="drawingTheme">
+              <span>&#22294;&#38754;&#39080;&#26684;</span>
+              <select id="drawingTheme">
+                <option value="cad">&#40657;&#24213; CAD</option>
+                <option value="light">&#30333;&#24213;&#24037;&#31243;&#22294;</option>
+              </select>
+            </label>
+
+            <div class="switch-grid">
+              <label><input id="showFrame" type="checkbox" checked /> <span>&#22294;&#26694;</span></label>
+              <label><input id="showTitle" type="checkbox" checked /> <span>&#27161;&#38988;</span></label>
+              <label><input id="showTable" type="checkbox" checked /> <span>&#25976;&#25454;&#34920;</span></label>
+              <label><input id="showGuide" type="checkbox" checked /> <span>&#36628;&#21161;&#32218;</span></label>
+            </div>
+
+            <label class="range-field" for="drawingScale">
+              <span>&#31665;&#39636;&#22294;&#25918;&#22823;</span>
+              <input id="drawingScale" type="range" min="70" max="150" value="100" />
+            </label>
+            <label class="range-field" for="drawingOffsetX">
+              <span>&#24038;&#21491;&#31227;&#21205;</span>
+              <input id="drawingOffsetX" type="range" min="-120" max="120" value="0" />
+            </label>
+            <label class="range-field" for="drawingOffsetY">
+              <span>&#19978;&#19979;&#31227;&#21205;</span>
+              <input id="drawingOffsetY" type="range" min="-120" max="120" value="0" />
+            </label>
+            <label class="range-field" for="drawingFontScale">
+              <span>&#23383;&#39636;&#22823;&#23567;</span>
+              <input id="drawingFontScale" type="range" min="80" max="140" value="100" />
+            </label>
+            <p class="drag-hint">&#21487;&#30452;&#25509;&#22312;&#22294;&#38754;&#19978;&#25302;&#26355;&#27161;&#38988;&#12289;&#25976;&#25454;&#34920;&#12289;&#31665;&#39636;&#25490;&#21015;&#22294;&#12290;</p>
+            <button id="resetDrawing" class="reset-drawing" type="button">&#37325;&#32622;&#22294;&#38754;&#20301;&#32622;</button>
+          </div>
+        </section>
+
+        <div class="diagram-actions">
+          <button id="downloadPng" type="button">&#19979;&#36617;&#31034;&#24847;&#22294; PNG</button>
+        </div>
+
+        <canvas id="preview" width="720" height="420" aria-label="LED &#24359;&#24418;&#31665;&#39636;&#31034;&#24847;&#22294;"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js?v=5"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>
